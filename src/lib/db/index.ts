@@ -2,11 +2,12 @@ import { drizzle } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
 
 import * as schema from "./schema";
+import { resolveDatabaseUrl } from "./url.mjs";
 
 const globalForDb = globalThis as unknown as { __ksPool?: Pool };
 
 function createPool() {
-  const connectionString = process.env.DATABASE_URL ?? process.env.POSTGRES_URL;
+  const connectionString = resolveDatabaseUrl()?.url;
   if (!connectionString) {
     throw new Error("DATABASE_URL mangler. Se README for oppsett av databasen.");
   }
