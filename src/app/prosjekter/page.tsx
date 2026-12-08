@@ -1,0 +1,65 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+
+import { Reveal } from "@/components/motion/Reveal";
+import { ProjectCard } from "@/components/ui/ProjectCard";
+import { listPublished } from "@/lib/queries";
+import { CATEGORIES } from "@/lib/site";
+
+export const dynamic = "force-dynamic";
+export const metadata: Metadata = {
+  title: "Prosjekter",
+  description: "Utforsk KI-prosjekter som er kontrollert for etikk, personvern og lov.",
+};
+
+export default async function ProjectsPage({ searchParams }: { searchParams: Promise<{ q?: string; kategori?: string }> }) {
+  const { q = "", kategori = "" } = await searchParams;
+  const category = CATEGORIES.some((c) => c.slug === kategori) ? kategori : undefined;
+  const items = await listPublished({ q: q.trim().slice(0, 100) || undefined, category, limit: 60 });
+  const linkFor = (slug?: string) => {
+    const p = new URLSearchParams();
+    if (q) p.set("q", q);
+    if (slug) p.set("kategori", slug);
+    const s = p.toString();
+    return s ? `/prosjekter?${s}` : "/prosjekter";
+  };
+  return (
+    <div className="container-x pb-28 pt-32 sm:pt-40">
+      <p className="eyebrow mb-4">Katalog</p>
+      <h1 className="display text-[clamp(3rem,7vw,6rem)] text-paper">Prosjekter</h1>
+      <form className="mt-10 flex max-w-2xl gap-3" role="search" action="/prosjekter">
+        <label htmlFor="q" className="sr-only">Søk</label>
+        <input id="q" name="q" defaultValue={q} placeholder="Søk etter tittel, modell eller stikkord" className="input" />
+        {category && <input type="hidden" name="kategori" value={category} />}
+        <button className="btn-primary shrink-0">Søk</button>
+      </form>
+      <nav aria-label="Kategorier" className="mt-6 flex flex-wrap gap-2">
+        <Link href={linkFor()} className={`rounded-full border px-3 py-1.5 text-sm ${!category ? "border-aurora text-aurora" : "border-white/15 text-paper/75 hover:border-white/40"}`}>
+          Alle
+        </Link>
+        {CATEGORIES.map((c) => (
+          <Link
+            key={c.slug}
+            href={linkFor(c.slug)}
+            className={`rounded-full border px-3 py-1.5 text-sm ${category === c.slug ? "border-aurora text-aurora" : "border-white/15 text-paper/75 hover:border-white/40"}`}
+          >
+            {c.label}
+          </Link>
+        ))}
+      </nav>
+      <div className="mt-12">
+        {items.length ? (
+          <Reveal stagger when="load" className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {items.map((p) => (
+              <ProjectCard key={p.id} project={p} />
+            ))}
+          </Reveal>
+        ) : (
+          <div className="card p-10 text-paper/75">
+            {q || category ? "Ingen treff. Prøv et annet søk eller en annen kategori." : "Ingen prosjekter er publisert ennå."}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
