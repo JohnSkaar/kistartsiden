@@ -70,7 +70,7 @@ export async function SiteHeader() {
             <span className="hidden group-open:inline">Lukk</span>
             {badge}
           </summary>
-          <div className="card absolute right-0 top-12 flex w-64 flex-col gap-1 p-3 text-paper">
+          <div className="absolute right-0 top-12 z-50 flex w-64 flex-col gap-1 rounded-2xl border border-white/15 bg-night p-3 text-paper shadow-2xl shadow-black/70">
             {links.map((l) => (
               <Link key={l.href} href={l.href} className="rounded-lg px-3 py-2 hover:bg-white/5">
                 {l.label}

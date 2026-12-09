@@ -40,10 +40,10 @@ export default async function MyProjectsPage({ searchParams }: { searchParams: P
           </p>
           <h1 className="display text-[clamp(2.8rem,6vw,5rem)] text-paper">Mine prosjekter</h1>
         </div>
-        <div className="flex gap-3">
+        <div className="flex flex-wrap gap-2 [&>a]:whitespace-nowrap">
+          <Link href="/send-inn" className="btn-primary">Del ny idé</Link>
           <Link href="/meldinger" className="btn-ghost">Meldinger</Link>
           <Link href="/konto" className="btn-ghost">Konto</Link>
-          <Link href="/send-inn" className="btn-primary">Send inn nytt</Link>
         </div>
       </div>
 
@@ -64,7 +64,7 @@ export default async function MyProjectsPage({ searchParams }: { searchParams: P
       <div className="mt-12 grid gap-6">
         {list.length === 0 && (
           <div className="card p-10 text-paper/75">
-            Du har ikke sendt inn noe ennå. <Link href="/send-inn" className="text-aurora underline">Send inn ditt første prosjekt</Link>.
+            Du har ikke delt noe ennå. <Link href="/send-inn" className="text-aurora underline">Del din første idé</Link>.
           </div>
         )}
         {list.map((p) => (
