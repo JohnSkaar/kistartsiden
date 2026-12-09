@@ -12,6 +12,14 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   // Chromium for skjermbilder av prosjektsidene må ikke pakkes av bundleren.
   serverExternalPackages: ["@sparticuz/chromium", "puppeteer-core"],
+  // Chromium-binæren leses fra disk ved kjøring; ta den med bare i rutene som tar skjermbilder.
+  outputFileTracingIncludes: {
+    "/send-inn": ["./node_modules/@sparticuz/chromium/bin/**"],
+    "/mine-prosjekter": ["./node_modules/@sparticuz/chromium/bin/**"],
+    "/mine-prosjekter/**": ["./node_modules/@sparticuz/chromium/bin/**"],
+    "/admin/**": ["./node_modules/@sparticuz/chromium/bin/**"],
+    "/api/cron/overvak": ["./node_modules/@sparticuz/chromium/bin/**"],
+  },
   images: {
     // Designbildene og hero-filmen er laget med Higgsfield og ligger på deres CDN.
     // Vercel optimaliserer og mellomlagrer bildene, så de serveres fra vårt eget domene.
