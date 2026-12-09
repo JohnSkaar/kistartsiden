@@ -23,7 +23,7 @@ export function RegisterForm({ next }: { next?: string }) {
       <Honeypot />
       {next && <input type="hidden" name="neste" value={next} />}
       <FormMessage state={state} />
-      <TextField name="name" label="Navn" state={state} required autoComplete="name" hint="Vises sammen med prosjektene dine." maxLength={80} />
+      <TextField name="name" label="Navn" state={state} required autoComplete="name" hint="Vises aldri offentlig. Du får et anonymt brukernavn av initialene dine og et løpenummer, f.eks. KN-001." maxLength={80} />
       <TextField name="email" type="email" label="E-post" state={state} required autoComplete="email" />
       <TextField name="password" type="password" label="Passord" state={state} required autoComplete="new-password" hint="Minst 10 tegn. En setning du husker, fungerer fint." />
       <Declarations

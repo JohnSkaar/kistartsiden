@@ -16,7 +16,7 @@ export const metadata: Metadata = { title: "Mine prosjekter" };
 export const dynamic = "force-dynamic";
 
 const NOTICES: Record<string, string> = {
-  velkommen: "Velkommen! Brukeren er opprettet.",
+  velkommen: "Velkommen! Brukeren er opprettet. Andre ser deg bare som brukernavnet ditt.",
   sendt: "Takk! Prosjektet kontrolleres nå automatisk. Oppdater siden om litt for å se status.",
   endret: "Endringene er lagret og kontrolleres på nytt.",
   slettet: "Prosjektet er slettet.",
@@ -35,10 +35,13 @@ export default async function MyProjectsPage({ searchParams }: { searchParams: P
     <div className="container-x pb-28 pt-32 sm:pt-40">
       <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
         <div>
-          <p className="eyebrow mb-4">Hei, {user.name}</p>
+          <p className="eyebrow mb-4">
+            Hei, {user.name} · offentlig brukernavn <span className="text-paper">{user.username}</span>
+          </p>
           <h1 className="display text-[clamp(2.8rem,6vw,5rem)] text-paper">Mine prosjekter</h1>
         </div>
         <div className="flex gap-3">
+          <Link href="/meldinger" className="btn-ghost">Meldinger</Link>
           <Link href="/konto" className="btn-ghost">Konto</Link>
           <Link href="/send-inn" className="btn-primary">Send inn nytt</Link>
         </div>

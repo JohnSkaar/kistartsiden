@@ -19,7 +19,7 @@ export default function PrivacyPage() {
       <h2>Hva vi lagrer, og hvorfor</h2>
       <ul>
         <li>
-          <strong>Brukerkonto:</strong> navn, e-postadresse, passord (bare som en sikker, saltet hash), rolle og tidspunkt for
+          <strong>Brukerkonto:</strong> navn og e-postadresse (vises aldri offentlig), et anonymt brukernavn (initialer og løpenummer, som er det andre ser), passord (bare som en sikker, saltet hash), rolle og tidspunkt for
           når du godtok vilkårene. Grunnlag: avtale (GDPR art. 6 nr. 1 b).
         </li>
         <li>
@@ -31,16 +31,27 @@ export default function PrivacyPage() {
           saltet hash av IP-adressen (aldri IP-adressen i klartekst) for å hindre misbruk. Grunnlag: berettiget interesse i å
           holde tjenesten trygg og lovlig (art. 6 nr. 1 f).
         </li>
+        <li>
+          <strong>Meldinger mellom medlemmer:</strong> innholdet, avsender, mottaker og tidspunkt. Meldingene er bare synlige
+          for de to partene. Moderatorer ser bare en melding hvis mottakeren rapporterer den. Grunnlag: avtale (art. 6 nr. 1 b).
+        </li>
       </ul>
       <h2>Informasjonskapsler</h2>
-      <p>
-        Vi bruker bare én nødvendig informasjonskapsel, som holder deg innlogget. Vi bruker ingen analyse- eller
-        markedsføringskapsler, og derfor ber vi ikke om samtykke til dem.
-      </p>
+      <ul>
+        <li>
+          <strong>ks_session</strong> holder deg innlogget. Den er nødvendig og varer i opptil 30 dager.
+        </li>
+        <li>
+          <strong>ks_intro_sett</strong> husker at du har sett introen, slik at du går rett til prosjektene neste gang. Den
+          inneholder bare verdien «1», ingen personopplysninger, og varer i 12 måneder. Du kan slette den i nettleseren, eller
+          se introen igjen via lenken på prosjektsiden.
+        </li>
+      </ul>
+      <p>Vi bruker ingen analyse-, sporings- eller markedsføringskapsler.</p>
       <h2>Lagringstid</h2>
       <p>
-        Opplysningene lagres så lenge du har bruker. Sletter du brukeren, slettes prosjekter, erklæringer og innlogginger
-        umiddelbart. Tekniske logger for hastighetsbegrensning slettes etter to døgn.
+        Opplysningene lagres så lenge du har bruker. Sletter du brukeren, slettes prosjekter, erklæringer, meldinger
+        (også samtalepartnerens kopi) og innlogginger umiddelbart. Tekniske logger for hastighetsbegrensning slettes etter to døgn.
       </p>
       <h2>Databehandlere</h2>
       <ul>

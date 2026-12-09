@@ -27,7 +27,7 @@ export default async function ProjectPage({ params }: Props) {
   const { slug } = await params;
   const row = await getPublishedBySlug(slug);
   if (!row) notFound();
-  const { project: p, ownerName } = row;
+  const { project: p, ownerUsername } = row;
   const declaration = await db.query.declarations.findFirst({
     where: eq(declarations.projectId, p.id),
     orderBy: desc(declarations.createdAt),
@@ -57,7 +57,15 @@ export default async function ProjectPage({ params }: Props) {
             <p className="eyebrow mb-4">{categoryLabel(p.category)}</p>
             <h1 className="display text-[clamp(2.8rem,6vw,5.5rem)] text-paper">{p.title}</h1>
             <p className="mt-5 text-xl leading-relaxed text-paper/80">{p.tagline}</p>
-            <p className="mt-3 text-sm text-mist">Av {ownerName}</p>
+            {ownerUsername && (
+              <p className="mt-3 text-sm text-mist">
+                Av{" "}
+                <Link href={`/medlem/${ownerUsername}`} className="font-mono text-paper underline decoration-white/30 underline-offset-4 hover:text-aurora">
+                  {ownerUsername}
+                </Link>{" "}
+                · send en melding via brukernavnet
+              </p>
+            )}
             <div className="mt-8 flex flex-wrap gap-3">
               <a href={p.url} target="_blank" rel="noopener noreferrer nofollow ugc" className="btn-primary">
                 Åpne prosjektet · {hostOf(p.url)} ↗

@@ -29,7 +29,7 @@ export function SiteFooter() {
       </div>
       <div className="container-x flex flex-col justify-between gap-2 border-t border-white/5 py-6 text-xs text-mist sm:flex-row">
         <span>© {new Date().getFullYear()} {site.controller}</span>
-        <span>Bare nødvendige informasjonskapsler. Ingen sporing.</span>
+        <span>Ingen sporing eller annonsekapsler.</span>
       </div>
     </footer>
   );

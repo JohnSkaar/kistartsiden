@@ -12,6 +12,7 @@ import { mailEnabled, sendMail } from "@/lib/mail";
 import { rateLimit } from "@/lib/rate-limit";
 import { clientInfo } from "@/lib/request";
 import { adminEmails, site } from "@/lib/site";
+import { withUniqueUsername } from "@/lib/username";
 import { formValues, loginSchema, passwordSchema, registerSchema, toFieldErrors, type FormState } from "@/lib/validation";
 
 function safeNext(value: FormDataEntryValue | null, fallback: string) {
@@ -52,17 +53,21 @@ export async function registerAction(_prev: FormState, formData: FormData): Prom
     return { errors: { email: "Det finnes allerede en bruker med denne e-postadressen. Prøv å logge inn." }, values };
   }
 
-  const [user] = await db
-    .insert(users)
-    .values({
-      name,
-      email,
-      passwordHash: await hashPassword(password),
-      role: adminEmails().includes(email) ? "admin" : "user",
-      termsVersion: TERMS_VERSION,
-      termsAcceptedAt: new Date(),
-    })
-    .returning({ id: users.id });
+  const passwordHash = await hashPassword(password);
+  const [user] = await withUniqueUsername(name, (username) =>
+    db
+      .insert(users)
+      .values({
+        name,
+        username,
+        email,
+        passwordHash,
+        role: adminEmails().includes(email) ? "admin" : "user",
+        termsVersion: TERMS_VERSION,
+        termsAcceptedAt: new Date(),
+      })
+      .returning({ id: users.id }),
+  );
 
   await sendVerification(user.id, email, name);
   await createSession(user.id);

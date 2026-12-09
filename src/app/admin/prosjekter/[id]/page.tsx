@@ -60,7 +60,7 @@ export default async function AdminProjectPage({
         </div>
         <h1 className="display mt-3 text-5xl text-paper">{p.title}</h1>
         <p className="mt-2 text-sm text-mist">
-          {p.owner.name} · {p.owner.email} · bruker {p.owner.status === "active" ? "aktiv" : "sperret"}
+          {p.owner.username} · {p.owner.name} · {p.owner.email} · bruker {p.owner.status === "active" ? "aktiv" : "sperret"}
         </p>
         {sp.lagret && <p className="mt-4 rounded-xl border border-aurora/40 bg-aurora/10 p-3 text-sm text-aurora">Lagret.</p>}
         {sp.skannet && <p className="mt-4 rounded-xl border border-aurora/40 bg-aurora/10 p-3 text-sm text-aurora">Ny kontroll er kjørt.</p>}

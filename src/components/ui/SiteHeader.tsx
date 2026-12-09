@@ -2,11 +2,14 @@ import Link from "next/link";
 
 import { logoutAction } from "@/app/actions/auth";
 import { getCurrentUser } from "@/lib/auth/session";
+import { unreadCount } from "@/lib/messages";
 
 import { Logo } from "./Logo";
 
 export async function SiteHeader() {
   const user = await getCurrentUser();
+  const unread = user ? await unreadCount(user.id).catch(() => 0) : 0;
+  const badge = unread > 0 ? <span className="ml-1.5 rounded-full bg-aurora px-1.5 text-[0.7rem] font-semibold text-ink">{unread}</span> : null;
   const links = [
     { href: "/prosjekter", label: "Prosjekter" },
     { href: "/retningslinjer", label: "Retningslinjer" },
@@ -36,6 +39,9 @@ export async function SiteHeader() {
                   Moderering
                 </Link>
               )}
+              <Link href="/meldinger" className="btn !px-3 !py-2 text-paper/80 hover:text-paper" aria-label={`Meldinger${unread ? `, ${unread} uleste` : ""}`}>
+                Meldinger{badge}
+              </Link>
               <Link href="/mine-prosjekter" className="btn-ghost !py-2">
                 Mine prosjekter
               </Link>
@@ -55,10 +61,15 @@ export async function SiteHeader() {
           )}
         </div>
 
-        <details className="group relative md:hidden">
+        <div className="flex items-center gap-2 md:hidden">
+        <Link href="/prosjekter" className="btn-primary !px-4 !py-2">
+          Prosjekter
+        </Link>
+        <details className="group relative">
           <summary className="btn-ghost list-none !px-4 !py-2 [&::-webkit-details-marker]:hidden">
             <span className="group-open:hidden">Meny</span>
             <span className="hidden group-open:inline">Lukk</span>
+            {badge}
           </summary>
           <div className="card absolute right-0 top-12 flex w-64 flex-col gap-1 p-3 text-paper">
             {links.map((l) => (
@@ -76,6 +87,9 @@ export async function SiteHeader() {
                 )}
                 <Link href="/mine-prosjekter" className="rounded-lg px-3 py-2 hover:bg-white/5">
                   Mine prosjekter
+                </Link>
+                <Link href="/meldinger" className="rounded-lg px-3 py-2 hover:bg-white/5">
+                  Meldinger{badge}
                 </Link>
                 <Link href="/konto" className="rounded-lg px-3 py-2 hover:bg-white/5">
                   Konto
@@ -99,6 +113,7 @@ export async function SiteHeader() {
             )}
           </div>
         </details>
+        </div>
       </div>
     </header>
   );

@@ -44,7 +44,7 @@ export async function countPublished() {
 
 export async function getPublishedBySlug(slug: string) {
   const rows = await db
-    .select({ project: projects, ownerName: users.name })
+    .select({ project: projects, ownerUsername: users.username })
     .from(projects)
     .innerJoin(users, eq(users.id, projects.ownerId))
     .where(and(eq(projects.slug, slug), eq(projects.status, "published"), eq(users.status, "active")))

@@ -26,7 +26,10 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Pro
   return (
     <div className="container-x pb-28 pt-32 sm:pt-40">
       <p className="eyebrow mb-4">Katalog</p>
-      <h1 className="display text-[clamp(3rem,7vw,6rem)] text-paper">Prosjekter</h1>
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <h1 className="display text-[clamp(3rem,7vw,6rem)] text-paper">Prosjekter</h1>
+        <Link href="/?intro=1" className="text-sm text-mist underline hover:text-aurora">Se introen</Link>
+      </div>
       <form className="mt-10 flex max-w-2xl gap-3" role="search" action="/prosjekter">
         <label htmlFor="q" className="sr-only">Søk</label>
         <input id="q" name="q" defaultValue={q} placeholder="Søk etter tittel, modell eller stikkord" className="input" />

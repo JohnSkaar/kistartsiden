@@ -123,3 +123,14 @@ function makeFnr(date6: string, ind3: string): string {
   void d;
   throw new Error("fant ikke gyldig nummer");
 }
+
+import { initialsFromName } from "@/lib/username";
+
+describe("brukernavn", () => {
+  it("lager initialer av for- og etternavn", () => {
+    expect(initialsFromName("Kari Nordmann")).toBe("KN");
+    expect(initialsFromName("  ole  jakob  østby ")).toBe("OO");
+    expect(initialsFromName("Åse")).toBe("AE");
+    expect(initialsFromName("123")).toBe("KI");
+  });
+});

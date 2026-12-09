@@ -45,7 +45,10 @@ export const users = pgTable(
   {
     id: uuid("id").primaryKey().defaultRandom(),
     email: text("email").notNull(),
+    /** Fullt navn – vises aldri offentlig, bare for moderatorer. */
     name: text("name").notNull(),
+    /** Offentlig, anonymt brukernavn: initialer + løpenummer, f.eks. «JS-007». */
+    username: text("username"),
     passwordHash: text("password_hash").notNull(),
     role: userRole("role").notNull().default("user"),
     status: userStatus("status").notNull().default("active"),
@@ -54,7 +57,7 @@ export const users = pgTable(
     termsAcceptedAt: timestamp("terms_accepted_at", { withTimezone: true }).notNull(),
     ...timestamps,
   },
-  (t) => [uniqueIndex("users_email_idx").on(t.email)],
+  (t) => [uniqueIndex("users_email_idx").on(t.email), uniqueIndex("users_username_idx").on(t.username)],
 );
 
 export const sessions = pgTable(
@@ -204,6 +207,26 @@ export const rateLimits = pgTable(
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [index("rate_limits_key_idx").on(t.key, t.createdAt)],
+);
+
+/** Private meldinger mellom medlemmer. E-postadresser deles aldri – svar skjer på siden. */
+export const messages = pgTable(
+  "messages",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    senderId: uuid("sender_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    recipientId: uuid("recipient_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    projectId: uuid("project_id").references(() => projects.id, { onDelete: "set null" }),
+    body: text("body").notNull(),
+    readAt: timestamp("read_at", { withTimezone: true }),
+    reportedAt: timestamp("reported_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("messages_recipient_idx").on(t.recipientId, t.createdAt), index("messages_sender_idx").on(t.senderId, t.createdAt)],
 );
 
 export const usersRelations = relations(users, ({ many }) => ({

@@ -5,6 +5,7 @@ import { cache } from "react";
 
 import { db } from "@/lib/db";
 import { emailTokens, sessions, users, type User } from "@/lib/db/schema";
+import { withUniqueUsername } from "@/lib/username";
 
 export const SESSION_COOKIE = "ks_session";
 const SESSION_DAYS = 30;
@@ -39,7 +40,7 @@ export async function destroySession() {
   jar.delete(SESSION_COOKIE);
 }
 
-export type SessionUser = Pick<User, "id" | "email" | "name" | "role" | "status" | "emailVerifiedAt" | "createdAt">;
+export type SessionUser = Pick<User, "id" | "email" | "name" | "role" | "status" | "emailVerifiedAt" | "createdAt"> & { username: string };
 
 /** Gjeldende bruker for denne forespørselen (dedupliseres med React cache). */
 export const getCurrentUser = cache(async (): Promise<SessionUser | null> => {
@@ -54,6 +55,7 @@ export const getCurrentUser = cache(async (): Promise<SessionUser | null> => {
       id: users.id,
       email: users.email,
       name: users.name,
+      username: users.username,
       role: users.role,
       status: users.status,
       emailVerifiedAt: users.emailVerifiedAt,
@@ -73,10 +75,19 @@ export const getCurrentUser = cache(async (): Promise<SessionUser | null> => {
       .set({ expiresAt: new Date(Date.now() + SESSION_DAYS * 86_400_000) })
       .where(eq(sessions.id, id));
   }
+  // Sikkerhetsnett: brukere uten brukernavn får et nå.
+  let username = row.username;
+  if (!username) {
+    username = await withUniqueUsername(row.name, async (u) => {
+      await db.update(users).set({ username: u }).where(eq(users.id, row.id));
+      return u;
+    });
+  }
   return {
     id: row.id,
     email: row.email,
     name: row.name,
+    username,
     role: row.role,
     status: row.status,
     emailVerifiedAt: row.emailVerifiedAt,

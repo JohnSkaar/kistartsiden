@@ -43,6 +43,7 @@ export default async function AdminQueue({ searchParams }: { searchParams: Promi
       flags: projects.flags,
       updatedAt: projects.updatedAt,
       ownerName: users.name,
+      ownerUsername: users.username,
       ownerEmail: users.email,
       reportCount: sql<number>`coalesce(${openReports.n}, 0)::int`,
     })
@@ -107,7 +108,7 @@ export default async function AdminQueue({ searchParams }: { searchParams: Promi
                       </div>
                     </td>
                     <td className="hidden p-4 text-paper/70 md:table-cell">
-                      {r.ownerName}
+                      <span className="font-mono">{r.ownerUsername}</span> · {r.ownerName}
                       <br />
                       <span className="text-xs text-mist">{r.ownerEmail}</span>
                     </td>

@@ -1,9 +1,9 @@
-import { eq } from "drizzle-orm";
+import { eq, or } from "drizzle-orm";
 import { NextResponse } from "next/server";
 
 import { getCurrentUser } from "@/lib/auth/session";
 import { db } from "@/lib/db";
-import { declarations, projects, reports, users } from "@/lib/db/schema";
+import { declarations, messages, projects, reports, users } from "@/lib/db/schema";
 
 export const dynamic = "force-dynamic";
 
@@ -17,9 +17,12 @@ export async function GET() {
   });
   const myProjects = await db.query.projects.findMany({ where: eq(projects.ownerId, me.id) });
   const myDeclarations = await db.query.declarations.findMany({ where: eq(declarations.userId, me.id), columns: { ipHash: false } });
+  const myMessages = await db.query.messages.findMany({
+    where: or(eq(messages.senderId, me.id), eq(messages.recipientId, me.id)),
+  });
   const myReports = await db.query.reports.findMany({ where: eq(reports.reporterId, me.id), columns: { ipHash: false } });
   const body = JSON.stringify(
-    { eksportert: new Date().toISOString(), bruker: user, prosjekter: myProjects, erklaeringer: myDeclarations, rapporter: myReports },
+    { eksportert: new Date().toISOString(), bruker: user, prosjekter: myProjects, erklaeringer: myDeclarations, rapporter: myReports, meldinger: myMessages },
     null,
     2,
   );

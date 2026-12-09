@@ -27,7 +27,14 @@ export default function TermsPage() {
         {site.name} en ikke-eksklusiv, vederlagsfri rett til å vise tittel, beskrivelse og lenker så lenge prosjektet er
         publisert.
       </p>
-      <h2>4. Moderering</h2>
+      <h2>4. Anonymitet og meldinger</h2>
+      <p>
+        Andre brukere ser deg bare som brukernavnet ditt. Navn og e-postadresse vises aldri offentlig og deles aldri med andre
+        medlemmer. Innloggede medlemmer kan sende hverandre meldinger på siden. Meldinger skal være saklige. Trakassering,
+        spam, forsøk på å avsløre andres identitet og deling av andres personopplysninger er ikke tillatt og kan føre til
+        sperring. Mottakeren kan rapportere en melding til moderator.
+      </p>
+      <h2>4b. Moderering</h2>
       <p>
         Alt innhold kontrolleres automatisk før publisering og overvåkes etterpå. Vi kan holde tilbake, skjule eller fjerne
         innhold vi mener bryter vilkårene, retningslinjene eller loven, og sperre brukere ved alvorlige eller gjentatte brudd. Du

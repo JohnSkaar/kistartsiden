@@ -13,6 +13,7 @@ export default async function AdminUsersPage() {
     .select({
       id: users.id,
       name: users.name,
+      username: users.username,
       email: users.email,
       role: users.role,
       status: users.status,
@@ -33,6 +34,7 @@ export default async function AdminUsersPage() {
         <table className="w-full text-left text-sm">
           <thead className="bg-night/80 font-mono text-[0.68rem] uppercase tracking-[0.12em] text-mist">
             <tr>
+              <th className="p-4">Brukernavn</th>
               <th className="p-4">Navn</th>
               <th className="p-4">E-post</th>
               <th className="p-4">Prosjekter</th>
@@ -43,6 +45,7 @@ export default async function AdminUsersPage() {
           <tbody className="divide-y divide-white/5">
             {rows.map((u) => (
               <tr key={u.id}>
+                <td className="p-4 font-mono text-paper">{u.username}</td>
                 <td className="p-4 text-paper">
                   {u.name} {u.role === "admin" && <span className="ml-1 text-xs text-aurora">admin</span>}
                 </td>
