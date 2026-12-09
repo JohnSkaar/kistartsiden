@@ -30,13 +30,17 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Pro
         <h1 className="display text-[clamp(3rem,7vw,6rem)] text-paper">Prosjekter</h1>
         <Link href="/?intro=1" className="text-sm text-mist underline hover:text-aurora">Se introen</Link>
       </div>
-      <form className="mt-10 flex max-w-2xl gap-3" role="search" action="/prosjekter">
+      <form className="mt-8 flex max-w-2xl gap-3 sm:mt-10" role="search" action="/prosjekter">
         <label htmlFor="q" className="sr-only">Søk</label>
         <input id="q" name="q" defaultValue={q} placeholder="Søk etter tittel, modell eller stikkord" className="input" />
         {category && <input type="hidden" name="kategori" value={category} />}
         <button className="btn-primary shrink-0">Søk</button>
       </form>
-      <nav aria-label="Kategorier" className="mt-6 flex flex-wrap gap-2">
+      <nav
+        aria-label="Kategorier"
+        data-lenis-prevent
+        className="-mx-5 mt-6 flex gap-2 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden [&>a]:shrink-0 [&>a]:whitespace-nowrap"
+      >
         <Link href={linkFor()} className={`rounded-full border px-3 py-1.5 text-sm ${!category ? "border-aurora text-aurora" : "border-white/15 text-paper/75 hover:border-white/40"}`}>
           Alle
         </Link>

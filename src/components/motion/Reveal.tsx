@@ -22,6 +22,8 @@ export function Reveal({ children, as: Tag = "div", className, delay = 0, when =
       const el = ref.current;
       if (!el) return;
       const targets = stagger ? Array.from(el.children) : el;
+      // Ved stagger animeres barna; selve beholderen må gjøres synlig, ellers arver barna «hidden».
+      if (stagger) gsap.set(el, { autoAlpha: 1 });
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         gsap.fromTo(

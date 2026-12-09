@@ -15,9 +15,9 @@ export function LogoMark({ className = "h-6 w-6" }: { className?: string }) {
 
 export function Logo() {
   return (
-    <span className="inline-flex items-center gap-2.5">
+    <span className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap sm:gap-2.5">
       <LogoMark />
-      <span className="display text-[1.45rem] leading-none text-paper">
+      <span className="display text-[1.25rem] leading-none text-paper sm:text-[1.45rem]">
         KI-<em>startsiden</em>
       </span>
     </span>
