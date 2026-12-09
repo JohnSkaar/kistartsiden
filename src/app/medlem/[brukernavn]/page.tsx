@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { ProjectCard } from "@/components/ui/ProjectCard";
+import { PROJECT_GRID, ProjectCard } from "@/components/ui/ProjectCard";
 import { getCurrentUser } from "@/lib/auth/session";
 import { db } from "@/lib/db";
 import { projects } from "@/lib/db/schema";
@@ -26,7 +26,7 @@ export default async function MemberPage({ params }: Props) {
   const [me, list] = await Promise.all([
     getCurrentUser(),
     db
-      .select({ id: projects.id, slug: projects.slug, title: projects.title, tagline: projects.tagline, category: projects.category, aiTools: projects.aiTools })
+      .select({ id: projects.id, slug: projects.slug, title: projects.title, tagline: projects.tagline, category: projects.category, url: projects.url, screenshotAt: projects.screenshotAt })
       .from(projects)
       .where(and(eq(projects.ownerId, member.id), eq(projects.status, "published")))
       .orderBy(desc(projects.publishedAt)),
@@ -65,7 +65,7 @@ export default async function MemberPage({ params }: Props) {
 
       <h2 className="display mt-16 mb-6 text-4xl text-paper">Publiserte prosjekter</h2>
       {list.length ? (
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className={PROJECT_GRID}>
           {list.map((p) => (
             <ProjectCard key={p.id} project={p} />
           ))}

@@ -10,6 +10,8 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Chromium for skjermbilder av prosjektsidene må ikke pakkes av bundleren.
+  serverExternalPackages: ["@sparticuz/chromium", "puppeteer-core"],
   images: {
     // Designbildene og hero-filmen er laget med Higgsfield og ligger på deres CDN.
     // Vercel optimaliserer og mellomlagrer bildene, så de serveres fra vårt eget domene.

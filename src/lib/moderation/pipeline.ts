@@ -3,6 +3,7 @@ import { eq } from "drizzle-orm";
 import { db } from "@/lib/db";
 import { moderationEvents, projects, users, type ModerationFlag, type Project } from "@/lib/db/schema";
 import { notifyAdmins, sendMail } from "@/lib/mail";
+import { refreshScreenshot } from "@/lib/screenshot";
 import { site } from "@/lib/site";
 
 import { aiReview } from "./ai";
@@ -47,6 +48,7 @@ export async function moderateProject(projectId: string, reason: ModerationReaso
   // Overvåking: uendret side og uendret tekst trenger ingen ny vurdering.
   if (reason === "overvaking" && page.ok && page.hash && page.hash === project.pageHash) {
     await db.update(projects).set({ pageCheckedAt: now, lastScanAt: now }).where(eq(projects.id, project.id));
+    if (!project.screenshotAt) await refreshScreenshot(project.id, page.finalUrl ?? project.url);
     return { projectId, fromStatus: project.status, toStatus: project.status, changed: false, flags: project.flags, skipped: "uendret" };
   }
 
@@ -122,6 +124,11 @@ export async function moderateProject(projectId: string, reason: ModerationReaso
       ki: ai.verdict,
     },
   });
+
+  // Nytt «glimt» av siden når den er ny, endret, eller mangler bilde.
+  if (page.ok && (reason !== "overvaking" || page.hash !== project.pageHash || !project.screenshotAt)) {
+    await refreshScreenshot(project.id, page.finalUrl ?? project.url);
+  }
 
   const changed = toStatus !== project.status;
   if (changed && toStatus === "pending_review") await notifyHeld(project, flags, reason);

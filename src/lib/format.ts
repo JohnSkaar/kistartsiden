@@ -41,3 +41,8 @@ export const STATUS_LABELS: Record<string, { label: string; tone: "ok" | "wait" 
   rejected: { label: "Avvist", tone: "stop" },
   unpublished: { label: "Skjult", tone: "muted" },
 };
+
+/** Adressen til skjermbildet av prosjektets side, eller null hvis det ikke finnes ennå. */
+export function screenshotSrc(p: { id: string; screenshotAt: Date | string | null }) {
+  return p.screenshotAt ? `/api/skjermbilde/${p.id}?v=${new Date(p.screenshotAt).getTime()}` : null;
+}

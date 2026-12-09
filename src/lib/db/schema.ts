@@ -1,6 +1,7 @@
 import { relations, sql } from "drizzle-orm";
 import {
   boolean,
+  customType,
   index,
   integer,
   jsonb,
@@ -118,10 +119,11 @@ export const projects = pgTable(
       .array()
       .notNull()
       .default(sql`'{}'::text[]`),
-    aiTools: text("ai_tools").notNull(),
+    // Felt fra første versjon av skjemaet. Ikke lenger spurt om eller vist offentlig.
+    aiTools: text("ai_tools").notNull().default(""),
     dataSources: text("data_sources"),
-    license: text("license").notNull(),
-    personalData: text("personal_data").notNull(),
+    license: text("license").notNull().default(""),
+    personalData: text("personal_data").notNull().default("unknown"),
     riskArea: text("risk_area").notNull().default("none"),
     status: projectStatus("status").notNull().default("scanning"),
     /** Settes når en moderator har grepet inn. Da kan endringer aldri publiseres automatisk. */
@@ -132,6 +134,8 @@ export const projects = pgTable(
     pageTitle: text("page_title"),
     pageHash: text("page_hash"),
     pageCheckedAt: timestamp("page_checked_at", { withTimezone: true }),
+    /** Tidspunkt for siste skjermbilde av siden (brukes også til å bryte mellomlager). */
+    screenshotAt: timestamp("screenshot_at", { withTimezone: true }),
     lastScanAt: timestamp("last_scan_at", { withTimezone: true }),
     reviewNote: text("review_note"),
     publishedAt: timestamp("published_at", { withTimezone: true }),
@@ -208,6 +212,18 @@ export const rateLimits = pgTable(
   },
   (t) => [index("rate_limits_key_idx").on(t.key, t.createdAt)],
 );
+
+const bytea = customType<{ data: Buffer; driverData: Buffer }>({ dataType: () => "bytea" });
+
+/** Skjermbilde av den lenkede siden – «et glimt inn» som vises på kortene. */
+export const projectScreenshots = pgTable("project_screenshots", {
+  projectId: uuid("project_id")
+    .primaryKey()
+    .references(() => projects.id, { onDelete: "cascade" }),
+  image: bytea("image").notNull(),
+  contentType: text("content_type").notNull(),
+  takenAt: timestamp("taken_at", { withTimezone: true }).notNull().defaultNow(),
+});
 
 /** Private meldinger mellom medlemmer. E-postadresser deles aldri – svar skjer på siden. */
 export const messages = pgTable(

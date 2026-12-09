@@ -5,7 +5,7 @@ import { useRef } from "react";
 
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/motion";
 
-const WORDS = ["Bygg", "Del", "Lær", "Del ærlig", "Inspirer", "Bygg trygt"];
+const WORDS = ["Del", "Bli sett", "Finn hverandre", "Slå dere sammen", "Inspirer"];
 
 /** Løpebånd som får fart av scroll-hastigheten, og en avsluttende oppfordring. */
 export function Closing() {
@@ -53,14 +53,14 @@ export function Closing() {
       </div>
       <div className="container-x mt-16 flex flex-col items-start justify-between gap-8 sm:flex-row sm:items-end">
         <p className="max-w-xl text-lg text-paper/75">
-          Har du laget noe med KI som andre bør se? Det tar fem minutter å sende inn, og du får beskjed når det er publisert.
+          Har du laget noe andre bør se? Del det på fem minutter. Investorer og samarbeidspartnere er like velkomne som gründere.
         </p>
         <div className="flex gap-3">
           <Link href="/registrer" className="btn-primary">
             Opprett bruker
           </Link>
-          <Link href="/retningslinjer" className="btn-ghost">
-            Les retningslinjene
+          <Link href="/prosjekter" className="btn-ghost">
+            Se ideene
           </Link>
         </div>
       </div>

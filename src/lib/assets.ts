@@ -13,7 +13,7 @@ export const assets = {
   heroMobile: `${UP}/13d60940-9ab4-44e4-a034-f0e45a326d99.mp4`,
   heroPoster: `${UP}/2f4a73c5-d15a-4e27-8908-b71e5a5718ea.jpg`,
   heroEnd: `${UP}/7d793518-115e-4735-a036-a4b8fd7e050c.jpg`,
-  ogImage: `${UP}/d6d56086-f071-4cef-900b-91e80078e1e9.jpg`,
+  ogImage: `${UP}/ce7feb8b-51c7-4738-b8fd-95b0b659a32d.jpg`,
   keyframeNight: `${GEN}/hf_20261208_113959_6cca3862-9ae8-4a64-8228-6628136f2e81.png`,
   keyframeDawn: `${GEN}/hf_20261208_114341_b29c5efd-4348-4a17-8cb3-01506d8ab9ea.png`,
   lantern: `${GEN}/hf_20261208_113958_9d495a38-d61d-4214-8716-788fee7e0264.png`,

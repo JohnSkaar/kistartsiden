@@ -15,6 +15,13 @@
       "when": 1796791302027,
       "tag": "0001_brukernavn_meldinger",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796839264856,
+      "tag": "0002_skjermbilder",
+      "breakpoints": true
     }
   ]
 }

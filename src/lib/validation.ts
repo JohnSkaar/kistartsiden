@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 import { ACCOUNT_TERMS, PROJECT_DECLARATION } from "@/lib/guidelines";
-import { CATEGORIES, LICENSES, PERSONAL_DATA_OPTIONS, RISK_AREAS } from "@/lib/site";
+import { CATEGORIES } from "@/lib/site";
 import { normalizeUrl } from "@/lib/moderation/url";
 
 export type FieldErrors = Record<string, string>;
@@ -72,7 +72,7 @@ export const projectSchema = z
     description: z
       .string()
       .trim()
-      .min(80, "Beskriv prosjektet med minst 80 tegn")
+      .min(40, "Fortell litt mer om ideen (minst 40 tegn)")
       .max(6000, "Beskrivelsen kan ha maks 6000 tegn"),
     url: z
       .string()
@@ -95,19 +95,10 @@ export const projectSchema = z
       .transform((v) =>
         [...new Set(v.split(",").map((t) => t.trim().toLowerCase().replace(/\s+/g, "-")).filter((t) => t.length > 1 && t.length <= 30))].slice(0, 8),
       ),
-    aiTools: z.string().trim().min(2, "Oppgi hvilke KI-modeller eller tjenester prosjektet bruker").max(300),
-    dataSources: z
-      .string()
-      .trim()
-      .max(600)
-      .transform((v) => v || null),
-    license: z.enum(LICENSES as unknown as [string, ...string[]], "Velg lisens"),
-    personalData: z.enum(PERSONAL_DATA_OPTIONS.map((o) => o.value) as [string, ...string[]], "Svar på spørsmålet om personopplysninger"),
-    riskArea: z.enum(RISK_AREAS.map((o) => o.value) as [string, ...string[]], "Svar på spørsmålet om høyrisiko"),
     declaration: z.array(z.string()),
   })
   .refine((v) => PROJECT_DECLARATION.every((d) => v.declaration.includes(d.key)), {
-    message: "Du må bekrefte alle punktene i erklæringen",
+    message: "Bekreft at du kan dele dette",
     path: ["declaration"],
   });
 

@@ -22,7 +22,7 @@ export default function GuidelinesPage() {
 
       <h2>Erklæringen for hvert prosjekt</h2>
       <p>
-        Når du sender inn eller endrer et prosjekt, bekrefter du punktene under. Erklæringen lagres med versjon ({DECLARATION_VERSION}),
+        Når du deler eller endrer en side, bekrefter du dette. Bekreftelsen lagres med versjon ({DECLARATION_VERSION}),
         tidspunkt og en anonymisert teknisk referanse.
       </p>
       <ul>
@@ -60,7 +60,7 @@ export default function GuidelinesPage() {
       <h2>Høyrisiko er velkommen, men merkes</h2>
       <p>
         KI-forordningen regner enkelte bruksområder som høyrisiko. Prosjekter innenfor disse områdene kan publiseres som demo,
-        læring eller forskning. De må merkes i skjemaet og vurderes alltid av et menneske før publisering:
+        læring eller forskning, men de vurderes alltid av et menneske før publisering:
       </p>
       <ul>
         {RISK_AREAS.filter((r) => r.value !== "none").map((r) => (

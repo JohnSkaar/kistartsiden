@@ -7,7 +7,7 @@
  */
 
 export const TERMS_VERSION = "vilkar-2026-12";
-export const DECLARATION_VERSION = "erklaering-v1-2026-12";
+export const DECLARATION_VERSION = "erklaering-v2-2026-12";
 
 export type DeclarationItem = { key: string; title: string; text: string };
 
@@ -30,47 +30,12 @@ export const ACCOUNT_TERMS: DeclarationItem[] = [
   },
 ];
 
-/** Etisk og rettslig erklæring som avgis for hvert prosjekt (og ved hver endring). */
+/** Én kort bekreftelse når man deler en side. Detaljene står i retningslinjene. */
 export const PROJECT_DECLARATION: DeclarationItem[] = [
   {
-    key: "rettigheter",
-    title: "Rettigheter og opphav",
-    text: "Jeg har rett til å publisere prosjektet. Kode, tekst, bilder, lyd, data og modeller krenker ikke andres opphavsrett, varemerker eller lisensvilkår (åndsverkloven).",
-  },
-  {
-    key: "personopplysninger",
-    title: "Personvern",
-    text: "Prosjektet behandler ikke personopplysninger, eller det gjør det med lovlig grunnlag etter GDPR og personopplysningsloven. Beskrivelsen her inneholder ingen personopplysninger om andre uten deres samtykke.",
-  },
-  {
-    key: "apenhet",
-    title: "Åpenhet om KI",
-    text: "Jeg har oppgitt hvilke KI-modeller og tjenester prosjektet bruker. Brukere av prosjektet får vite når de samhandler med KI eller ser KI-generert innhold (KI-forordningen artikkel 50).",
-  },
-  {
-    key: "forbudt-praksis",
-    title: "Ingen forbudt KI-bruk",
-    text: "Prosjektet bruker ikke KI til formål som er forbudt etter EUs KI-forordning artikkel 5. Det gjelder blant annet manipulasjon, utnytting av sårbare grupper, sosial poengsetting, følelsesgjenkjenning på arbeidsplass eller skole, ikke-målrettet innsamling av ansiktsbilder og biometrisk kategorisering etter sensitive egenskaper.",
-  },
-  {
-    key: "skadelig-innhold",
-    title: "Ikke skadelig eller ulovlig innhold",
-    text: "Prosjektet inneholder eller muliggjør ikke deepfakes av virkelige personer uten samtykke, seksualisert innhold, hatefulle ytringer, trakassering, skadevare, svindel eller annet ulovlig innhold.",
-  },
-  {
-    key: "hoyrisiko",
-    title: "Høyrisiko er merket",
-    text: "Hvis prosjektet berører et høyrisikoområde (for eksempel rekruttering, vurdering i utdanning, kreditt, helse eller biometri), har jeg merket det. Det brukes da bare som demonstrasjon eller forskning, ikke til beslutninger om virkelige personer.",
-  },
-  {
-    key: "sannferdighet",
-    title: "Riktige opplysninger og ansvar",
-    text: "Opplysningene er riktige, og jeg er ansvarlig for innholdet. Jeg vet at prosjektet og den lenkede siden kontrolleres automatisk og overvåkes. Publisering kan holdes tilbake eller trekkes tilbake ved mistanke om brudd.",
-  },
-  {
-    key: "visning",
-    title: "Visning på KI-startsiden",
-    text: "Jeg gir KI-startsiden rett til å vise tittel, beskrivelse og lenker offentlig, og til å skjule prosjektet ved brudd på retningslinjene.",
+    key: "deling",
+    title: "Jeg kan dele dette",
+    text: "Jeg har rett til å dele siden og ideen. Den inneholder ikke personopplysninger om andre uten samtykke, og ikke ulovlig eller skadelig innhold. Jeg vet at siden sjekkes kort før og etter publisering.",
   },
 ];
 

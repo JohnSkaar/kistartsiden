@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     siteName: site.name,
     title: `${site.name} – ${site.tagline}`,
     description: site.description,
-    images: [{ url: assets.ogImage, width: 1200, height: 630, alt: "Lys langs en norsk fjord, bundet sammen til et nettverk" }],
+    images: [{ url: assets.ogImage, width: 1200, height: 630, alt: "Få ideen din sett – KI-startsiden" }],
   },
   twitter: { card: "summary_large_image", images: [assets.ogImage] },
   icons: { icon: "/icon.svg" },

@@ -9,29 +9,29 @@ import { gsap, useGSAP } from "@/lib/motion";
 const STEPS = [
   {
     n: "01",
-    title: "Opprett bruker",
-    text: "Én konto, tydelige vilkår. Du bekrefter alder og at du har lest retningslinjene og personvernerklæringen.",
+    title: "Del siden din",
+    text: "Lim inn lenken og skriv en setning om ideen. Det tar under fem minutter.",
     image: assets.lantern,
     alt: "En tent lykt på en brygge ved fjorden om natten",
   },
   {
     n: "02",
-    title: "Send inn med erklæring",
-    text: "Beskriv prosjektet, oppgi hvilke KI-modeller og data det bygger på, og avgi en etisk og rettslig erklæring.",
+    title: "Bli sett",
+    text: "Ideen vises i oversikten med et glimt av siden din. Folk kan kikke kjapt eller gå i dybden.",
     image: assets.boat,
     alt: "En robåt med lykt i baugen som legger ut på en stille fjord",
   },
   {
     n: "03",
-    title: "Kontroll før publisering",
-    text: "Teksten og den lenkede siden sjekkes for personopplysninger, opphavsrett og forbudt KI-bruk. Ved mistanke venter publiseringen på et menneske.",
+    title: "Finn hverandre",
+    text: "Alle med bruker kan sende melding til hverandre, anonymt. Slå dere sammen, få tilbakemeldinger eller møt en investor.",
     image: assets.lighthouse,
     alt: "Et fyrtårn som lyser over fjorden",
   },
   {
     n: "04",
-    title: "Overvåket over tid",
-    text: "Publiserte sider sjekkes jevnlig. Endrer innholdet seg til noe som bryter retningslinjene, skjules prosjektet til det er vurdert.",
+    title: "Et trygt sted",
+    text: "Sidene sjekkes kort før de vises og følges med etterpå, så startsiden forblir et godt sted å være.",
     image: assets.keyframeDawn,
     alt: "Lys langs fjorden bundet sammen av tynne lystråder ved morgengry",
   },
@@ -74,10 +74,10 @@ export function HowItWorks() {
         <div className="container-x lg:w-[34vw] lg:max-w-none lg:shrink-0 lg:px-0">
           <p className="eyebrow mb-5">Slik fungerer det</p>
           <h2 className="display text-[clamp(2.6rem,5vw,5rem)] text-paper">
-            Fra idé til <em className="text-amber">trygt publisert</em>
+            Fra idé til <em className="text-amber">synlig</em>
           </h2>
           <p className="mt-6 max-w-md text-paper/70">
-            Alt som publiseres, er sjekket. Ikke for å stoppe nysgjerrighet, men for at alle skal kunne stole på det de finner her.
+            Del, bli oppdaget, og finn dem som vil være med videre.
           </p>
         </div>
         {STEPS.map((s) => (

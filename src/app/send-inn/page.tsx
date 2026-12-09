@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 
 import { resendVerificationAction } from "@/app/actions/auth";
 import { ProjectForm } from "@/components/forms/ProjectForm";
@@ -15,10 +14,9 @@ export default async function SubmitPage() {
   return (
     <div className="container-x max-w-3xl pb-28 pt-32 sm:pt-40">
       <p className="eyebrow mb-4">Send inn</p>
-      <h1 className="display text-[clamp(2.8rem,6vw,5rem)] text-paper">Del prosjektet ditt</h1>
+      <h1 className="display text-[clamp(2.8rem,6vw,5rem)] text-paper">Del ideen din</h1>
       <p className="mt-5 max-w-2xl text-paper/75">
-        Fyll ut skjemaet og avgi erklæringen. Prosjektet kontrolleres automatisk før det publiseres. Les{" "}
-        <Link href="/retningslinjer" className="text-aurora underline">retningslinjene</Link> først hvis du er usikker.
+        Lim inn lenken, skriv noen ord, og trykk del. Siden sjekkes kort før den vises, og du får beskjed når den er ute.
       </p>
       {needsVerification ? (
         <div className="card mt-10 grid gap-4 p-6">

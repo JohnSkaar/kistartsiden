@@ -77,7 +77,7 @@ export function HeroFilm({ projectCount }: { projectCount: number }) {
             };
             gsap.ticker.add(follow);
 
-            // Tekstskifte: «Hvert prosjekt er et lys» → «Sammen blir de et nettverk».
+            // Tekstskifte: «Få ideen din sett» → «Sammen får ideene slagkraft».
             const story = gsap.timeline({
               scrollTrigger: { trigger: el, start: "top top", end: "bottom bottom", scrub: 0.6 },
               defaults: { ease: "none" },
@@ -118,18 +118,18 @@ export function HeroFilm({ projectCount }: { projectCount: number }) {
         <div className="container-x relative flex h-full flex-col justify-end pb-16 sm:pb-20 md:justify-center md:pb-0">
           <div data-hero-intro className="max-w-3xl">
             <p data-hero-fade data-reveal="" className="eyebrow mb-6">
-              Startsiden for nye KI-prosjekter
+              Startsiden for nye ideer
             </p>
             <h1 data-hero-title data-reveal="" className="display text-[clamp(3.2rem,9vw,8.5rem)] text-paper">
-              Hvert prosjekt <em className="text-amber">er et lys.</em>
+              Få ideen din <em className="text-amber">sett.</em>
             </h1>
             <p data-hero-fade data-reveal="" className="mt-6 max-w-xl text-lg leading-relaxed text-paper/80 sm:text-xl">
-              Del det du bygger med KI. Alle kan publisere, og hvert prosjekt kontrolleres for etikk, personvern og lov før det
-              vises.
+              Å bygge noe har aldri vært enklere. Kunsten nå er å bli sett. Del siden din, bli inspirert av andres, og finn noen å
+              slå deg sammen med.
             </p>
             <div data-hero-fade data-reveal="" className="mt-9 flex flex-wrap gap-3">
               <Link href="/send-inn" className="btn-primary">
-                Send inn prosjekt
+                Del ideen din
               </Link>
               <Link href="/prosjekter" className="btn-ghost">
                 Utforsk {projectCount === 1 ? "1 prosjekt" : projectCount > 1 ? `${projectCount} prosjekter` : "prosjektene"}
@@ -143,12 +143,12 @@ export function HeroFilm({ projectCount }: { projectCount: number }) {
             aria-hidden="true"
           >
             <p className="display text-[clamp(3rem,7vw,6.5rem)] text-paper">
-              Sammen blir de <em className="text-aurora">et nettverk.</em>
+              Sammen får ideene <em className="text-aurora">slagkraft.</em>
             </p>
           </div>
 
           <div className="absolute bottom-8 left-5 right-5 hidden items-center gap-4 sm:left-8 sm:right-8 md:flex lg:left-12 lg:right-12">
-            <span className="font-mono text-[0.68rem] uppercase tracking-[0.2em] text-mist">Bla for å se lysene tennes</span>
+            <span className="font-mono text-[0.68rem] uppercase tracking-[0.2em] text-mist">Bla videre</span>
             <span className="h-px flex-1 bg-white/10">
               <span data-hero-progress className="block h-px origin-left scale-x-0 bg-aurora" />
             </span>

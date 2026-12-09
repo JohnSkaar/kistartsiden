@@ -9,12 +9,13 @@ export default function AboutPage() {
   return (
     <LegalPage eyebrow="Om" title="En startside for det som bygges nå">
       <p>
-        Det lages flere KI-prosjekter enn noen gang: i klasserom, i forskningsgrupper, i små selskaper og hjemme ved
-        kjøkkenbordet. KI-startsiden er et felles sted å vise dem fram, og et sted der det er trygt å bli inspirert.
+        Før var det vanskelige å få satt en idé ut i livet. Med KI kan nesten hvem som helst bygge en side på en
+        ettermiddag. Nå er kunsten å bli sett. KI-startsiden er stedet for å vise fram ideen din, bli inspirert av andres og
+        finne noen å slå seg sammen med, enten det er en partner, en tester eller en investor.
       </p>
       <p>
-        Alle kan opprette bruker og publisere. Hvert prosjekt kommer med en etisk og rettslig erklæring, og alt kontrolleres
-        før det vises. Ved mistanke om brudd på retningslinjene venter publiseringen på et menneske.
+        Alle kan opprette bruker og dele. Bidragsytere er anonyme utad, men alle med bruker kan ta kontakt med hverandre via
+        meldinger på siden. Sidene sjekkes kort før de vises, slik at startsiden forblir et godt sted å være.
       </p>
       <h2 id="moderering">Moderering i korte trekk</h2>
       <ul>
@@ -28,9 +29,8 @@ export default function AboutPage() {
       </p>
       <h2>Designet</h2>
       <p>
-        Hero-filmen viser en fjord ved nattetid der lys tennes ett for ett og knyttes sammen til et nettverk mens morgenen
-        kommer: hvert prosjekt er et lys, og sammen blir de et nettverk. Filmen og bildene er laget med KI (Higgsfield), og vi
-        sier det, fordi åpenhet er det første vi ber om.
+        Hero-filmen viser en fjord ved nattetid der lys tennes ett for ett og knyttes sammen mens morgenen kommer: ideer som
+        blir sett og finner hverandre. Filmen og bildene er laget med Higgsfield.
       </p>
     </LegalPage>
   );

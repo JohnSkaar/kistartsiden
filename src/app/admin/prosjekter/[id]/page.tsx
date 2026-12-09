@@ -17,7 +17,7 @@ import { declarations, moderationEvents, projects, reports } from "@/lib/db/sche
 import { formatDateTime } from "@/lib/format";
 import { PROJECT_DECLARATION } from "@/lib/guidelines";
 import { REPORT_REASONS } from "@/lib/reports";
-import { categoryLabel, optionLabel, PERSONAL_DATA_OPTIONS, RISK_AREAS } from "@/lib/site";
+import { categoryLabel, optionLabel } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Vurder prosjekt", robots: { index: false } };
 
@@ -42,11 +42,6 @@ export default async function AdminProjectPage({
   const fields: [string, string][] = [
     ["Kort beskrivelse", p.tagline],
     ["Kategori", categoryLabel(p.category)],
-    ["KI-modeller", p.aiTools],
-    ["Datakilder", p.dataSources ?? "–"],
-    ["Lisens", p.license],
-    ["Personopplysninger", optionLabel(PERSONAL_DATA_OPTIONS, p.personalData)],
-    ["Høyrisiko", optionLabel(RISK_AREAS, p.riskArea)],
     ["Stikkord", p.tags.join(", ") || "–"],
   ];
 

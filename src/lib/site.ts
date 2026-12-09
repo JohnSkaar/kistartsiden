@@ -1,9 +1,9 @@
 export const site = {
   name: "KI-startsiden",
   shortName: "KI-startsiden",
-  tagline: "Startsiden for nye KI-prosjekter",
+  tagline: "Startsiden for nye ideer",
   description:
-    "En åpen startside der alle kan vise fram nye KI-prosjekter. Hvert prosjekt kontrolleres for etikk, personvern og lov før det publiseres.",
+    "Del siden din, bli sett og finn noen å slå deg sammen med. En åpen startside for nye ideer og prosjekter, for inspirasjon, samarbeid og investorer.",
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://kistartsiden.no").replace(/\/$/, ""),
   locale: "nb_NO",
   contactEmail: process.env.CONTACT_EMAIL ?? "kontakt@kistartsiden.no",

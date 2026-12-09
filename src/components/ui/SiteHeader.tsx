@@ -12,7 +12,6 @@ export async function SiteHeader() {
   const badge = unread > 0 ? <span className="ml-1.5 rounded-full bg-aurora px-1.5 text-[0.7rem] font-semibold text-ink">{unread}</span> : null;
   const links = [
     { href: "/prosjekter", label: "Prosjekter" },
-    { href: "/retningslinjer", label: "Retningslinjer" },
     { href: "/om", label: "Om" },
   ];
   return (
@@ -55,7 +54,7 @@ export async function SiteHeader() {
                 Logg inn
               </Link>
               <Link href="/send-inn" className="btn-primary !py-2">
-                Send inn prosjekt
+                Del ideen din
               </Link>
             </>
           )}
@@ -107,7 +106,7 @@ export async function SiteHeader() {
                   Opprett bruker
                 </Link>
                 <Link href="/send-inn" className="btn-primary mt-2">
-                  Send inn prosjekt
+                  Del ideen din
                 </Link>
               </>
             )}

@@ -2,20 +2,20 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { Reveal } from "@/components/motion/Reveal";
-import { ProjectCard } from "@/components/ui/ProjectCard";
+import { PROJECT_GRID, ProjectCard } from "@/components/ui/ProjectCard";
 import { listPublished } from "@/lib/queries";
 import { CATEGORIES } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Prosjekter",
-  description: "Utforsk KI-prosjekter som er kontrollert for etikk, personvern og lov.",
+  description: "Bla gjennom nye ideer og prosjekter – og ta kontakt med dem som har laget dem.",
 };
 
 export default async function ProjectsPage({ searchParams }: { searchParams: Promise<{ q?: string; kategori?: string }> }) {
   const { q = "", kategori = "" } = await searchParams;
   const category = CATEGORIES.some((c) => c.slug === kategori) ? kategori : undefined;
-  const items = await listPublished({ q: q.trim().slice(0, 100) || undefined, category, limit: 60 });
+  const items = await listPublished({ q: q.trim().slice(0, 100) || undefined, category, limit: 120 });
   const linkFor = (slug?: string) => {
     const p = new URLSearchParams();
     if (q) p.set("q", q);
@@ -32,7 +32,7 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Pro
       </div>
       <form className="mt-8 flex max-w-2xl gap-3 sm:mt-10" role="search" action="/prosjekter">
         <label htmlFor="q" className="sr-only">Søk</label>
-        <input id="q" name="q" defaultValue={q} placeholder="Søk etter tittel, modell eller stikkord" className="input" />
+        <input id="q" name="q" defaultValue={q} placeholder="Søk etter ideer og stikkord" className="input" />
         {category && <input type="hidden" name="kategori" value={category} />}
         <button className="btn-primary shrink-0">Søk</button>
       </form>
@@ -56,9 +56,9 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Pro
       </nav>
       <div className="mt-12">
         {items.length ? (
-          <Reveal stagger when="load" className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {items.map((p) => (
-              <ProjectCard key={p.id} project={p} />
+          <Reveal stagger when="load" className={PROJECT_GRID}>
+            {items.map((p, i) => (
+              <ProjectCard key={p.id} project={p} priority={i < 8} />
             ))}
           </Reveal>
         ) : (

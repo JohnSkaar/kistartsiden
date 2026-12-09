@@ -9,7 +9,8 @@ const cardColumns = {
   title: projects.title,
   tagline: projects.tagline,
   category: projects.category,
-  aiTools: projects.aiTools,
+  url: projects.url,
+  screenshotAt: projects.screenshotAt,
   publishedAt: projects.publishedAt,
 };
 

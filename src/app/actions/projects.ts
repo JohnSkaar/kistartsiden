@@ -27,11 +27,6 @@ function parseProject(formData: FormData) {
     repoUrl: formData.get("repoUrl") ?? "",
     category: formData.get("category") ?? "",
     tags: formData.get("tags") ?? "",
-    aiTools: formData.get("aiTools") ?? "",
-    dataSources: formData.get("dataSources") ?? "",
-    license: formData.get("license") ?? "",
-    personalData: formData.get("personalData") ?? "",
-    riskArea: formData.get("riskArea") ?? "",
     declaration: formData.getAll("declaration").map(String),
   });
 }
@@ -65,11 +60,6 @@ function projectValues(data: ProjectInput) {
     repoUrl: data.repoUrl,
     category: data.category,
     tags: data.tags,
-    aiTools: data.aiTools,
-    dataSources: data.dataSources,
-    license: data.license,
-    personalData: data.personalData,
-    riskArea: data.riskArea,
   };
 }
 
