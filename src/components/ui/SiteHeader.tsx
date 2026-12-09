@@ -5,6 +5,7 @@ import { getCurrentUser } from "@/lib/auth/session";
 import { unreadCount } from "@/lib/messages";
 
 import { Logo } from "./Logo";
+import { MobileMenu } from "./MobileMenu";
 
 export async function SiteHeader() {
   const user = await getCurrentUser();
@@ -64,12 +65,15 @@ export async function SiteHeader() {
         <Link href="/prosjekter" className="btn-primary !px-4 !py-2">
           Prosjekter
         </Link>
-        <details className="group relative">
+        <MobileMenu
+          summary={
           <summary className="btn-ghost list-none !px-4 !py-2 [&::-webkit-details-marker]:hidden">
             <span className="group-open:hidden">Meny</span>
             <span className="hidden group-open:inline">Lukk</span>
             {badge}
           </summary>
+          }
+        >
           <div className="absolute right-0 top-12 z-50 flex w-64 flex-col gap-1 rounded-2xl border border-white/15 bg-night p-3 text-paper shadow-2xl shadow-black/70">
             {links.map((l) => (
               <Link key={l.href} href={l.href} className="rounded-lg px-3 py-2 hover:bg-white/5">
@@ -111,7 +115,7 @@ export async function SiteHeader() {
               </>
             )}
           </div>
-        </details>
+        </MobileMenu>
         </div>
       </div>
     </header>
