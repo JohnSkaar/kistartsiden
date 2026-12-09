@@ -14,6 +14,8 @@ const nextConfig: NextConfig = {
   serverExternalPackages: ["@sparticuz/chromium", "puppeteer-core"],
   // Chromium-binæren leses fra disk ved kjøring; ta den med bare i rutene som tar skjermbilder.
   outputFileTracingIncludes: {
+    "/": ["./node_modules/@sparticuz/chromium/bin/**"],
+    "/prosjekter": ["./node_modules/@sparticuz/chromium/bin/**"],
     "/send-inn": ["./node_modules/@sparticuz/chromium/bin/**"],
     "/mine-prosjekter": ["./node_modules/@sparticuz/chromium/bin/**"],
     "/mine-prosjekter/**": ["./node_modules/@sparticuz/chromium/bin/**"],

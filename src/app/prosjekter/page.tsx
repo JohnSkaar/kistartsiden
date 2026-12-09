@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { after } from "next/server";
 
 import { Reveal } from "@/components/motion/Reveal";
 import { PROJECT_GRID, ProjectCard } from "@/components/ui/ProjectCard";
 import { listPublished } from "@/lib/queries";
+import { backfillMissingScreenshots } from "@/lib/screenshot";
 import { CATEGORIES } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
+export const maxDuration = 60;
 export const metadata: Metadata = {
   title: "Prosjekter",
   description: "Bla gjennom nye ideer og prosjekter – og ta kontakt med dem som har laget dem.",
@@ -16,6 +19,7 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Pro
   const { q = "", kategori = "" } = await searchParams;
   const category = CATEGORIES.some((c) => c.slug === kategori) ? kategori : undefined;
   const items = await listPublished({ q: q.trim().slice(0, 100) || undefined, category, limit: 120 });
+  after(() => backfillMissingScreenshots(items).catch(() => undefined));
   const linkFor = (slug?: string) => {
     const p = new URLSearchParams();
     if (q) p.set("q", q);

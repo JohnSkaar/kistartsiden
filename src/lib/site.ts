@@ -20,6 +20,7 @@ export const CATEGORIES = [
   { slug: "helse-og-velferd", label: "Helse og velferd" },
   { slug: "klima-og-baerekraft", label: "Klima og bærekraft" },
   { slug: "kunst-og-kreativitet", label: "Kunst og kreativitet" },
+  { slug: "sport-og-fritid", label: "Sport og fritid" },
   { slug: "utviklerverktoy", label: "Verktøy for utviklere" },
   { slug: "forskning", label: "Forskning" },
   { slug: "offentlig-sektor", label: "Offentlig sektor" },

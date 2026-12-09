@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { after } from "next/server";
 
 import { Closing } from "@/components/home/Closing";
 import { HeroFilm } from "@/components/home/HeroFilm";
@@ -7,8 +8,10 @@ import { Manifesto } from "@/components/home/Manifesto";
 import { Reveal } from "@/components/motion/Reveal";
 import { PROJECT_GRID, ProjectCard } from "@/components/ui/ProjectCard";
 import { countPublished, listPublished } from "@/lib/queries";
+import { backfillMissingScreenshots } from "@/lib/screenshot";
 
 export const dynamic = "force-dynamic";
+export const maxDuration = 60;
 
 export default async function HomePage() {
   // Forsiden skal vises selv om databasen har en forbigående feil.
@@ -16,6 +19,7 @@ export default async function HomePage() {
     console.error("Kunne ikke hente prosjekter til forsiden", err);
     return [[], 0] as [Awaited<ReturnType<typeof listPublished>>, number];
   });
+  after(() => backfillMissingScreenshots(latest).catch(() => undefined));
   return (
     <>
       <HeroFilm projectCount={count} />

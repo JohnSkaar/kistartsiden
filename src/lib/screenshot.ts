@@ -83,3 +83,15 @@ export function refreshScreenshot(projectId: string, url: string): Promise<boole
   queue = run.catch(() => undefined);
   return run;
 }
+
+/**
+ * Selvreparerende: publiserte prosjekter uten bilde får det tatt i bakgrunnen første gang
+ * de vises i en oversikt (maks to per visning, og ett forsøk per prosjekt i halvtimen).
+ */
+export async function backfillMissingScreenshots(items: { id: string; url: string; screenshotAt: Date | null }[]) {
+  if (!screenshotsEnabled()) return;
+  const { rateLimit } = await import("@/lib/rate-limit");
+  for (const p of items.filter((i) => !i.screenshotAt).slice(0, 2)) {
+    if (await rateLimit(`skjermbilde:${p.id}`, 1, 1800)) await refreshScreenshot(p.id, p.url);
+  }
+}
