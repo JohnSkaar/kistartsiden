@@ -10,3 +10,10 @@ next-env.d.ts
 .vercel
 .DS_Store
 npm-debug.log*
+
+# Hemmeligheter og nøkler: aldri i Git
+.env.*
+!.env.example
+.dev.vars
+*.pem
+*.key
