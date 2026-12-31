@@ -29,7 +29,7 @@ export default function AboutPage() {
       </p>
       <h2>Designet</h2>
       <p>
-        Hero-filmen viser en fjord ved nattetid der lys tennes ett for ett og knyttes sammen mens morgenen kommer: ideer som
+        Filmen på forsiden viser en fjord ved nattetid der lys tennes ett for ett og knyttes sammen mens morgenen kommer: ideer som
         blir sett og finner hverandre. Filmen og bildene er laget med Higgsfield.
       </p>
     </LegalPage>
