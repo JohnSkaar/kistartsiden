@@ -6,6 +6,7 @@ import { GeistMono } from "geist/font/mono";
 import { GeistSans } from "geist/font/sans";
 import type { Metadata, Viewport } from "next";
 
+import { Maaling } from "@/components/Maaling";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { SiteFooter } from "@/components/ui/SiteFooter";
 import { SiteHeader } from "@/components/ui/SiteHeader";
@@ -50,6 +51,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <main id="innhold">{children}</main>
           <SiteFooter />
         </SmoothScroll>
+        {site.cfBeaconToken && <Maaling token={site.cfBeaconToken} />}
       </body>
     </html>
   );

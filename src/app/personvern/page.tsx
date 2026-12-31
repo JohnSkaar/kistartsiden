@@ -9,8 +9,9 @@ export const metadata: Metadata = { title: "Personvern" };
 export default function PrivacyPage() {
   const ai = Boolean(process.env.ANTHROPIC_API_KEY);
   const mail = Boolean(process.env.RESEND_API_KEY);
+  const maaling = Boolean(site.cfBeaconToken);
   return (
-    <LegalPage eyebrow="Personvern" title="Personvernerklæring" updated="8. desember 2026">
+    <LegalPage eyebrow="Personvern" title="Personvernerklæring" updated={maaling ? "31. desember 2026" : "8. desember 2026"}>
       <h2>Behandlingsansvarlig</h2>
       <p>
         {site.controller} er behandlingsansvarlig for personopplysningene i {site.name}. Spørsmål om personvern sendes til{" "}
@@ -48,6 +49,17 @@ export default function PrivacyPage() {
         </li>
       </ul>
       <p>Vi bruker ingen analyse-, sporings- eller markedsføringskapsler.</p>
+      {maaling && (
+        <>
+          <h2>Besøksstatistikk</h2>
+          <p>
+            Vi teller besøk på de åpne sidene med Cloudflare Web Analytics, uten informasjonskapsler. Vi ser hvilken side
+            besøket startet på, hvor det kom fra, land, type nettleser og enhet, og hvor raskt siden ble lastet. Sider med
+            meldinger, medlemmer, konto og passord telles ikke. Grunnlag: berettiget interesse i å se om siden blir brukt
+            (art. 6 nr. 1 f).
+          </p>
+        </>
+      )}
       <h2>Lagringstid</h2>
       <p>
         Opplysningene lagres så lenge du har bruker. Sletter du brukeren, slettes prosjekter, erklæringer, meldinger
@@ -57,6 +69,7 @@ export default function PrivacyPage() {
       <ul>
         <li>Vercel Inc. – drift av nettsiden (EU-region, standard personvernbestemmelser).</li>
         <li>Neon / Postgres-leverandør – database (EU-region).</li>
+        {maaling && <li>Cloudflare Inc. – besøksstatistikk.</li>}
         {mail && <li>Resend – utsending av e-post.</li>}
         {ai && <li>Anthropic – KI-vurdering av innsendte prosjekter. Innholdet brukes ikke til å trene modeller.</li>}
       </ul>

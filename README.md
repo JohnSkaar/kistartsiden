@@ -27,7 +27,7 @@ En åpen startside der alle kan vise fram nye KI-prosjekter. Hvert prosjekt komm
    - `CRON_SECRET`: tilfeldig streng
    - `ADMIN_EMAILS`: e-posten din (du blir moderator når du registrerer deg med den)
    - `NEXT_PUBLIC_SITE_URL=https://kistartsiden.no`, `CONTACT_EMAIL`, `ORG_NAME`
-   - Valgfritt: `ANTHROPIC_API_KEY` for KI-moderering, og `RESEND_API_KEY` + `MAIL_FROM` for e-post
+   - Valgfritt: `ANTHROPIC_API_KEY` for KI-moderering, og `RESEND_API_KEY` + `MAIL_FROM` for e-post, `CF_BEACON_TOKEN` for besøksstatistikk
 4. **Deploy.** Byggesteget (`npm run vercel-build`) kjører databasemigreringene før `next build`.
 5. **Domene.** *Settings → Domains → Add* `kistartsiden.no` (og gjerne `www.kistartsiden.no`). Legg inn DNS-postene Vercel viser hos domeneregistraren.
 6. **Bli moderator.** Gå til `/registrer` og registrer deg med e-posten fra `ADMIN_EMAILS`. Modereringskøen ligger på `/admin`.

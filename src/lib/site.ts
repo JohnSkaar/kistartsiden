@@ -9,6 +9,8 @@ export const site = {
   contactEmail: process.env.CONTACT_EMAIL ?? "kontakt@kistartsiden.no",
   /** Navnet på den som er behandlingsansvarlig etter GDPR. Settes i miljøvariabel. */
   controller: process.env.ORG_NAME ?? "KI-startsiden",
+  /** Cloudflare Web Analytics. Koden er offentlig. Er den ikke satt, måles ingenting. */
+  cfBeaconToken: (process.env.CF_BEACON_TOKEN ?? "").trim(),
 };
 
 export const CATEGORIES = [
